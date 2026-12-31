@@ -1,94 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ÓRBITA 100 — Rescate Espacial</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ÓRBITA 100 — Rescate Espacial</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Fondo espacial animado -->
+    <div class="space-bg" aria-hidden="true">
+      <div class="nebula nebula-cyan"></div>
+      <div class="nebula nebula-gold"></div>
+      <div class="stars-layer stars-far"></div>
+      <div class="stars-layer stars-near"></div>
+      <div class="orbit-ring-bg orbit-ring-1"></div>
+      <div class="orbit-ring-bg orbit-ring-2"></div>
+      <div class="radar-sweep-bg"></div>
+      <span class="shooting-star star-1"></span>
+      <span class="shooting-star star-2"></span>
+    </div>
 
-  <!-- Modal de bienvenida: identificación del comandante -->
-  <div class="modal-overlay" id="modalBienvenida">
-    <div class="modal-card">
-      <p class="badge-tag">SEÑAL DE AUXILIO DETECTADA</p>
-      <h2 class="modal-title">🛰️ ÓRBITA 100</h2>
-      <p class="modal-desc">
-        La nave <strong>Ares-IX</strong> está a la deriva. Identifícate para tomar el control del radar y calibrar su frecuencia de rescate.
+    <!-- Modal de bienvenida: identificación del comandante -->
+    <div class="modal-overlay" id="modalBienvenida">
+      <div class="modal-card">
+        <p class="badge-tag">SEÑAL DE AUXILIO DETECTADA</p>
+        <h2 class="modal-title">🛰️ ÓRBITA 100</h2>
+        <p class="modal-desc">
+          La nave <strong>Ares-IX</strong> está a la deriva. Identifícate para
+          tomar el control del radar y calibrar su frecuencia de rescate.
+        </p>
+        <div class="modal-form">
+          <input
+            type="text"
+            id="inputNombre"
+            maxlength="18"
+            placeholder="Tu nombre o alias..."
+          />
+          <button id="btnEntrar">Iniciar Misión</button>
+        </div>
+        <p id="errorNombre" class="error-texto"></p>
+      </div>
+    </div>
+
+    <!-- Tarjeta principal del juego -->
+    <main class="game-card" id="game-card">
+      <header class="top-bar">
+        <span class="commander-tag"
+          >👨‍🚀 Cmdt. <strong id="nombreJugador">Invitado</strong></span
+        >
+        <button class="btn-ghost" id="btnCambiarJugador" type="button">
+          Cambiar
+        </button>
+      </header>
+
+      <h1>🛰️ ÓRBITA 100</h1>
+      <p class="subtitle" id="subtituloMision">
+        Calibra la frecuencia exacta entre 1 y 100 MHz
       </p>
-      <div class="modal-form">
-        <input type="text" id="inputNombre" maxlength="18" placeholder="Tu nombre o alias...">
-        <button id="btnEntrar">Iniciar Misión</button>
+
+      <!-- Mejora 2: Selector de dificultad -->
+      <div
+        class="difficulty-selector"
+        role="group"
+        aria-label="Selector de dificultad"
+      >
+        <button class="diff-btn" data-nivel="facil" type="button">
+          Fácil <span>1-50</span>
+        </button>
+        <button class="diff-btn active" data-nivel="normal" type="button">
+          Normal <span>1-100</span>
+        </button>
+        <button class="diff-btn" data-nivel="dificil" type="button">
+          Difícil <span>1-200</span>
+        </button>
       </div>
-      <p id="errorNombre" class="error-texto"></p>
-    </div>
-  </div>
 
-  <!-- Tarjeta principal del juego -->
-  <main class="game-card" id="game-card">
-    <header class="top-bar">
-      <span class="commander-tag">👨‍🚀 Cmdt. <strong id="nombreJugador">Invitado</strong></span>
-      <button class="btn-ghost" id="btnCambiarJugador" type="button">Cambiar</button>
-    </header>
-
-    <h1>🛰️ ÓRBITA 100</h1>
-    <p class="subtitle" id="subtituloMision">Calibra la frecuencia exacta entre 1 y 100 MHz</p>
-
-    <!-- Mejora 2: Selector de dificultad -->
-    <div class="difficulty-selector" role="group" aria-label="Selector de dificultad">
-      <button class="diff-btn" data-nivel="facil" type="button">Fácil <span>1-50</span></button>
-      <button class="diff-btn active" data-nivel="normal" type="button">Normal <span>1-100</span></button>
-      <button class="diff-btn" data-nivel="dificil" type="button">Difícil <span>1-200</span></button>
-    </div>
-
-    <!-- Mejora 1: Medidor / Radar Visual Reactivo -->
-    <section class="radar-panel" aria-label="Radar de proximidad">
-      <div class="radar-scope" id="radarScope">
-        <div class="radar-ring ring-outer"></div>
-        <div class="radar-ring ring-inner"></div>
-        <div class="radar-core" id="radarCore">
-          <span id="radarPorcentaje">0%</span>
+      <!-- Mejora 1: Medidor / Radar Visual Reactivo -->
+      <section class="radar-panel" aria-label="Radar de proximidad">
+        <div class="radar-scope" id="radarScope">
+          <div class="radar-ring ring-outer"></div>
+          <div class="radar-ring ring-inner"></div>
+          <div class="radar-core" id="radarCore">
+            <span id="radarPorcentaje">0%</span>
+          </div>
         </div>
-      </div>
-      <div class="radar-info">
-        <p class="radar-label">INTENSIDAD DE SEÑAL</p>
-        <p class="radar-status" id="radarEstado">ESCANEO EN ESPERA</p>
-        <div class="signal-bar">
-          <div class="signal-bar-fill" id="radarBarFill"></div>
+        <div class="radar-info">
+          <p class="radar-label">INTENSIDAD DE SEÑAL</p>
+          <p class="radar-status" id="radarEstado">ESCANEO EN ESPERA</p>
+          <div class="signal-bar">
+            <div class="signal-bar-fill" id="radarBarFill"></div>
+          </div>
         </div>
+      </section>
+
+      <!-- Controles de calibración -->
+      <div class="controls">
+        <input
+          type="number"
+          id="inputIntento"
+          min="1"
+          max="100"
+          placeholder="MHz"
+        />
+        <button id="btnAdivinar" type="button">Calibrar</button>
       </div>
-    </section>
 
-    <!-- Controles de calibración -->
-    <div class="controls">
-      <input type="number" id="inputIntento" min="1" max="100" placeholder="MHz">
-      <button id="btnAdivinar" type="button">Calibrar</button>
-    </div>
+      <p id="mensaje"></p>
 
-    <p id="mensaje"></p>
+      <div class="stats-row">
+        <p id="contador">Intentos: 0 / 10</p>
+        <p id="mejorPuntaje">🏆 Récord: --</p>
+      </div>
 
-    <div class="stats-row">
-      <p id="contador">Intentos: 0 / 10</p>
-      <p id="mejorPuntaje">🏆 Récord: --</p>
-    </div>
+      <div id="historial" class="historial"></div>
 
-    <div id="historial" class="historial"></div>
+      <div class="actions-footer">
+        <button id="btnReiniciar" type="button" style="display: none">
+          🔄 Nueva Misión
+        </button>
+        <a href="ranking.html" class="btn-ranking" id="linkRanking">
+          📊 Bitácora de Rescates
+        </a>
+      </div>
+    </main>
 
-    <div class="actions-footer">
-      <button id="btnReiniciar" type="button" style="display: none;">
-        🔄 Nueva Misión
-      </button>
-      <a href="ranking.html" class="btn-ranking" id="linkRanking">
-        📊 Bitácora de Rescates
-      </a>
-    </div>
-  </main>
-
-  <!-- El orden importa: primero estilos.js, luego script.js -->
-  <script src="estilos.js"></script>
-  <script src="script.js"></script>
-</body>
+    <!-- El orden importa: primero estilos.js, luego script.js -->
+    <script src="estilos.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>
