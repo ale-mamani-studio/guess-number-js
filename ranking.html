@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitácora de Rescates — ÓRBITA 100</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-card ranking-card">
+    <p class="badge-tag">REGISTRO OFICIAL DE FLOTA</p>
+    <h1>🏆 BITÁCORA</h1>
+    <p class="subtitle">Comandantes que lograron fijar la frecuencia con menos intentos</p>
+
+    <div class="filter-tabs" role="group" aria-label="Filtrar por dificultad">
+      <button class="filter-btn active" data-filtro="todos" type="button">Todos</button>
+      <button class="filter-btn" data-filtro="facil" type="button">Fácil</button>
+      <button class="filter-btn" data-filtro="normal" type="button">Normal</button>
+      <button class="filter-btn" data-filtro="dificil" type="button">Difícil</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="ranking-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Comandante</th>
+            <th>Dificultad</th>
+            <th>Intentos</th>
+            <th>Fecha</th>
+          </tr>
+        </thead>
+        <tbody id="tablaPuntajes"></tbody>
+      </table>
+    </div>
+
+    <div class="actions-footer">
+      <a href="index.html?volver=1" class="btn-ranking">⬅️ Volver al Radar</a>
+      <button id="btnLimpiarRanking" class="btn-danger" type="button">🗑️ Limpiar Bitácora</button>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'orbita100_puntajes';
+    const tablaPuntajes = document.getElementById('tablaPuntajes');
+    const botonesFiltro = document.querySelectorAll('.filter-btn');
+    const btnLimpiar = document.getElementById('btnLimpiarRanking');
+    const pesoDificultad = { dificil: 3, normal: 2, facil: 1 };
+    let filtroActual = 'todos';
+
+    function renderizarRanking() {
+      let puntajes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+      if (filtroActual !== 'todos') {
+        puntajes = puntajes.filter(function (registro) {
+          return registro.dificultad === filtroActual;
+        });
+      }
+
+      // Ordenar por menor cantidad de intentos (desempate por mayor dificultad)
+      puntajes.sort(function (a, b) {
+        if (a.intentos !== b.intentos) {
+          return a.intentos - b.intentos;
+        }
+        return (pesoDificultad[b.dificultad] || 0) - (pesoDificultad[a.dificultad] || 0);
+      });
+
+      tablaPuntajes.innerHTML = '';
+
+      if (puntajes.length === 0) {
+        tablaPuntajes.innerHTML =
+          '<tr><td colspan="5" class="empty-state">Aún no hay rescates registrados en esta órbita.</td></tr>';
+        return;
+      }
+
+      puntajes.slice(0, 10).forEach(function (item, indice) {
+        const fila = document.createElement('tr');
+        if (indice === 0) {
+          fila.classList.add('primer-puesto');
+        }
+
+        const puesto = indice === 0 ? '🥇 1' : indice === 1 ? '🥈 2' : indice === 2 ? '🥉 3' : indice + 1;
+
+        fila.innerHTML = `
+          <td>${puesto}</td>
+          <td>${item.nombre}</td>
+          <td><span class="badge-diff badge-${item.dificultad}">${item.dificultad}</span></td>
+          <td>${item.intentos} / ${item.maxIntentos || 10}</td>
+          <td>${item.fecha || '--'}</td>
+        `;
+
+        tablaPuntajes.appendChild(fila);
+      });
+    }
+
+    botonesFiltro.forEach(function (boton) {
+      boton.addEventListener('click', function () {
+        filtroActual = boton.dataset.filtro;
+        botonesFiltro.forEach(function (b) {
+          b.classList.toggle('active', b.dataset.filtro === filtroActual);
+        });
+        renderizarRanking();
+      });
+    });
+
+    btnLimpiar.addEventListener('click', function () {
+      if (confirm('¿Seguro que deseas borrar todos los registros de la bitácora?')) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderizarRanking();
+      }
+    });
+
+    renderizarRanking();
+  </script>
+</body>
+</html>
