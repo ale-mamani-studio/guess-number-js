@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ÓRBITA 100 — Rescate Espacial</title>
+    <title>ÓRBITA 100 — Cabina de Rescate Espacial</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -33,7 +33,7 @@
         <h2 class="modal-title">🛰️ ÓRBITA 100</h2>
         <p class="modal-desc">
           La nave <strong>Ares-IX</strong> está a la deriva. Identifícate para
-          tomar el control del radar y calibrar su frecuencia de rescate.
+          activar la cabina de mando y calibrar su frecuencia de rescate.
         </p>
         <div class="modal-form">
           <input
@@ -42,91 +42,171 @@
             maxlength="18"
             placeholder="Tu nombre o alias..."
           />
-          <button id="btnEntrar">Iniciar Misión</button>
+          <button id="btnEntrar" type="button">Iniciar Misión</button>
         </div>
         <p id="errorNombre" class="error-texto"></p>
       </div>
     </div>
 
-    <!-- Tarjeta principal del juego -->
-    <main class="game-card" id="game-card">
-      <header class="top-bar">
-        <span class="commander-tag"
-          >👨‍🚀 Cmdt. <strong id="nombreJugador">Invitado</strong></span
-        >
-        <button class="btn-ghost" id="btnCambiarJugador" type="button">
-          Cambiar
-        </button>
+    <!-- Cabina de mando principal (2 columnas en escritorio, 1 en celular) -->
+    <main class="game-card cockpit" id="game-card">
+      <!-- Barra superior HUD -->
+      <header class="hud-bar">
+        <div class="hud-brand">
+          <h1>🛰️ ÓRBITA 100</h1>
+          <span class="ship-status" id="shipStatus">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="estadoNave">ARES-IX: A LA DERIVA</span>
+          </span>
+        </div>
+
+        <div class="hud-user">
+          <span class="commander-tag"
+            >👨‍🚀 Cmdt. <strong id="nombreJugador">Invitado</strong></span
+          >
+          <button class="btn-ghost" id="btnCambiarJugador" type="button">
+            Cambiar
+          </button>
+          <a
+            href="ranking.html"
+            class="btn-ranking btn-ranking-sm"
+            id="linkRanking"
+            >📊 Bitácora</a
+          >
+        </div>
       </header>
 
-      <h1>🛰️ ÓRBITA 100</h1>
-      <p class="subtitle" id="subtituloMision">
-        Calibra la frecuencia exacta entre 1 y 100 MHz
-      </p>
-
-      <!-- Mejora 2: Selector de dificultad -->
-      <div
-        class="difficulty-selector"
-        role="group"
-        aria-label="Selector de dificultad"
-      >
-        <button class="diff-btn" data-nivel="facil" type="button">
-          Fácil <span>1-50</span>
-        </button>
-        <button class="diff-btn active" data-nivel="normal" type="button">
-          Normal <span>1-100</span>
-        </button>
-        <button class="diff-btn" data-nivel="dificil" type="button">
-          Difícil <span>1-200</span>
-        </button>
-      </div>
-
-      <!-- Mejora 1: Medidor / Radar Visual Reactivo -->
-      <section class="radar-panel" aria-label="Radar de proximidad">
-        <div class="radar-scope" id="radarScope">
-          <div class="radar-ring ring-outer"></div>
-          <div class="radar-ring ring-inner"></div>
-          <div class="radar-core" id="radarCore">
-            <span id="radarPorcentaje">0%</span>
+      <!-- Grid principal de 2 columnas -->
+      <div class="cockpit-grid">
+        <!-- PANEL IZQUIERDO: Radar protagonista + Mini Top 3 -->
+        <section
+          class="panel panel-radar"
+          aria-label="Radar de proximidad y récords"
+        >
+          <div class="panel-header">
+            <span class="panel-tag">RADAR ORBITAL EN VIVO</span>
+            <span class="radar-pct-badge" id="radarPorcentaje">0%</span>
           </div>
-        </div>
-        <div class="radar-info">
-          <p class="radar-label">INTENSIDAD DE SEÑAL</p>
-          <p class="radar-status" id="radarEstado">ESCANEO EN ESPERA</p>
-          <div class="signal-bar">
-            <div class="signal-bar-fill" id="radarBarFill"></div>
+
+          <div class="radar-stage">
+            <div class="radar-scope" id="radarScope">
+              <div class="radar-grid-h"></div>
+              <div class="radar-grid-v"></div>
+              <div class="radar-ring ring-outer"></div>
+              <div class="radar-ring ring-mid"></div>
+              <div class="radar-ring ring-inner"></div>
+              <div class="radar-scanner"></div>
+              <div class="radar-center-dot"></div>
+              <div
+                class="radar-blip"
+                id="radarBlip"
+                title="Posición estimada de Ares-IX"
+              ></div>
+            </div>
           </div>
-        </div>
-      </section>
 
-      <!-- Controles de calibración -->
-      <div class="controls">
-        <input
-          type="number"
-          id="inputIntento"
-          min="1"
-          max="100"
-          placeholder="MHz"
-        />
-        <button id="btnAdivinar" type="button">Calibrar</button>
-      </div>
+          <div class="radar-readout">
+            <p class="radar-status" id="radarEstado">ESCANEO EN ESPERA</p>
+            <div class="signal-bar">
+              <div class="signal-bar-fill" id="radarBarFill"></div>
+            </div>
+          </div>
 
-      <p id="mensaje"></p>
+          <!-- Mini Top 3 directo desde localStorage -->
+          <div class="mini-ranking">
+            <div class="mini-ranking-head">
+              <span>🏆 TOP 3 RESCATES</span>
+              <a href="ranking.html" class="mini-link">Ver todo →</a>
+            </div>
+            <ul id="listaTop3" class="mini-ranking-list"></ul>
+          </div>
+        </section>
 
-      <div class="stats-row">
-        <p id="contador">Intentos: 0 / 10</p>
-        <p id="mejorPuntaje">🏆 Récord: --</p>
-      </div>
+        <!-- PANEL DERECHO: Consola de calibración -->
+        <section
+          class="panel panel-console"
+          aria-label="Consola de calibración"
+        >
+          <div class="panel-header">
+            <span class="panel-tag">CONSOLA DE CALIBRACIÓN</span>
+            <span id="mejorPuntaje" class="record-badge">🏆 Récord: --</span>
+          </div>
 
-      <div id="historial" class="historial"></div>
+          <p class="subtitle" id="subtituloMision">
+            Calibra la frecuencia exacta entre 1 y 100 MHz
+          </p>
 
-      <div class="actions-footer">
-        <button id="btnReiniciar" type="button" style="display: none">
-          🔄 Nueva Misión
-        </button>
-        <a href="ranking.html" class="btn-ranking" id="linkRanking">
-          📊 Bitácora de Rescates
-        </a>
+          <!-- Selector de dificultad -->
+          <div
+            class="difficulty-selector"
+            role="group"
+            aria-label="Selector de dificultad"
+          >
+            <button class="diff-btn" data-nivel="facil" type="button">
+              Fácil <span>1-50 · 8 int.</span>
+            </button>
+            <button class="diff-btn active" data-nivel="normal" type="button">
+              Normal <span>1-100 · 10 int.</span>
+            </button>
+            <button class="diff-btn" data-nivel="dificil" type="button">
+              Difícil <span>1-200 · 12 int.</span>
+            </button>
+          </div>
+
+          <!-- Acotador de rango dinámico -->
+          <div class="range-box">
+            <div class="range-head">
+              <span>RANGO ACTIVO DETECTADO</span>
+              <strong id="rangoTexto">1 — 100 MHz</strong>
+            </div>
+            <div class="range-track">
+              <div class="range-fill" id="rangoBarFill"></div>
+            </div>
+          </div>
+
+          <!-- Input con etiqueta fija MHz + Botón Calibrar -->
+          <div class="controls">
+            <div class="input-mhz-group">
+              <input
+                type="number"
+                id="inputIntento"
+                min="1"
+                max="100"
+                placeholder="---"
+              />
+              <span class="input-unit">MHz</span>
+            </div>
+            <button id="btnAdivinar" type="button">Calibrar</button>
+          </div>
+
+          <!-- Mensaje principal con pista -->
+          <div class="feedback-box">
+            <p id="mensaje"></p>
+          </div>
+
+          <!-- Barra de energía de intentos -->
+          <div class="energy-box">
+            <div class="energy-head">
+              <span id="contador">Intentos: 0 / 10</span>
+              <span id="energiaTexto">Energía: 100%</span>
+            </div>
+            <div class="energy-track">
+              <div class="energy-fill" id="energiaBarFill"></div>
+            </div>
+          </div>
+
+          <!-- Historial con pastillas de colores -->
+          <div class="historial-box">
+            <p class="historial-label">FRECUENCIAS PROBADAS</p>
+            <div id="historial" class="historial"></div>
+          </div>
+
+          <div class="actions-footer">
+            <button id="btnReiniciar" type="button" style="display: none">
+              🔄 Nueva Misión
+            </button>
+          </div>
+        </section>
       </div>
     </main>
 
