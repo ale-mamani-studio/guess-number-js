@@ -137,3 +137,27 @@ button:disabled {
     width: 80%;
   }
 }
+
+/* --- Logros adicionales: Pastillas y Mejor Puntaje --- */
+#mejorPuntaje {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #ffd166;
+  font-weight: bold;
+}
+
+.historial {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 20px;
+  min-height: 30px;
+}
+
+.guess-pill {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+}
